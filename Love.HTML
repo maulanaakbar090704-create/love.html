@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bentuk love dengan HTML & CSS</title>
+    <style>
+        body {
+            background-color: blue;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .love {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            background-color: brown;
+            transform: rotate(-45deg);
+            animation: pulse is infinite;
+        }
+        
+        .love::before,
+        .love::after {
+            content: "";
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: brown;
+            border-radius: 50%;
+        }
+
+        .love::before {
+            top: -50px;
+            left: 0;
+        }
+
+        .love::after {
+            left: 50px;
+            top: 0;
+        }
+
+        /* animasi detakjantung*/
+        @keyframes pulse {
+            0% {
+                transform: rotate(-45deg)scale(1);
+            }
+            50% {
+                transform: rotate(-45deg)scale(1.2);
+            }
+            100% {
+                transform: rotate(-45deg)scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="love"></div>
+</body>
+</html>
